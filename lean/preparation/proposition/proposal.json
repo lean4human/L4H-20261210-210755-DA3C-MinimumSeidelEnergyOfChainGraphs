@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix positive integers $n,k$ with $2k\\le n$. Let $G$ be the connected chain graph encoded by\n$$\nb=0^{s_1}1^{t_1}\\cdots 0^{s_k}1^{t_k},\n\\qquad s_i,t_i\\ge 1\\ (1\\le i\\le k),\\qquad\n\\sum_{i=1}^k(s_i+t_i)=n.\n$$",
+      "id": "graph-order-and-runs",
+      "lean_fragment": "  ∀ n k : ℕ, 1 ≤ k → 2 * k ≤ n → ∀ s t : Fin k → ℕ,\n    (∀ i : Fin k, 1 ≤ s i) → (∀ i : Fin k, 1 ≤ t i) →\n    (∑ i : Fin k, (s i + t i)) = n → ∀ h : List Bool, Gamma n k h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices are the positions in the binary word. Two positions $i<j$ are adjacent exactly when the bit at $i$ is $0$ and the bit at $j$ is $1$.",
+      "id": "chain-graph-decoding",
+      "lean_fragment": "  let binaryString {k : ℕ} (s t : Fin k → ℕ) : List Bool :=\n    (List.ofFn fun i : Fin k => List.replicate (s i) false ++ List.replicate (t i) true).flatten\n  let chainGraph (b : List Bool) : SimpleGraph (Fin b.length) := {\n    Adj := fun i j =>\n      (i < j ∧ b.get i = false ∧ b.get j = true) ∨\n      (j < i ∧ b.get j = false ∧ b.get i = true)\n    symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n    loopless := ⟨fun i h => h.elim (fun h => (lt_irrefl i) h.1) (fun h => (lt_irrefl i) h.1)⟩\n  }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph with adjacency matrix $A$, its Seidel matrix is $S=J-I-2A$, where $J$ is the all-ones matrix and $I$ is the identity. Its Seidel energy $\\operatorname{SE}$ is the sum of the absolute values of the eigenvalues of $S$, counted with multiplicity.",
+      "id": "seidel-matrix-and-energy",
+      "lean_fragment": "  let seidel {n : ℕ} (G : SimpleGraph (Fin n)) : Matrix (Fin n) (Fin n) ℝ := by\n    classical\n    exact Matrix.of (fun _ _ => 1) - 1 - (2 : ℝ) • G.adjMatrix ℝ\n  let energy {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n    (M.charpoly.roots.map (fun x => |x|)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The family $\\Gamma_{n,k}$ consists of the graphs encoded by\n$$\n0^u(10)^{k-1}1^v,\\qquad 1\\le u,v\\le n-2k+1,\\qquad u+v=n-2k+2.\n$$\nHere powers denote repetition, so the middle word is empty when $k=1$.",
+      "id": "comparison-family",
+      "lean_fragment": "  let Gamma (n k : ℕ) (b : List Bool) : Prop :=\n    ∃ s₁ tₖ : ℕ, 1 ≤ s₁ ∧ s₁ ≤ n - 2 * k + 1 ∧ 1 ≤ tₖ ∧ tₖ ≤ n - 2 * k + 1 ∧\n      s₁ + tₖ = n - 2 * k + 2 ∧\n      b = List.replicate s₁ false ++ (List.replicate (k - 1) [true, false]).flatten ++\n        List.replicate tₖ true",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $H\\in\\Gamma_{n,k}$,\n$$\n\\operatorname{SE}(G)\\ge \\operatorname{SE}(H)",
+      "id": "energy-lower-bound",
+      "lean_fragment": "    (∑ i : Fin k, (s i + t i)) = n → ∀ h : List Bool, Gamma n k h →\n    energy (seidel (chainGraph h)) ≤ energy (seidel (chainGraph (binaryString s t))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $H\\in\\Gamma_{n,k}$,\n$$\n\\operatorname{SE}(G)\\ge \\operatorname{SE}(H)\n\\qquad\\text{and}\\qquad\n\\operatorname{SE}(G)=\\operatorname{SE}(H)\\ \\Longleftrightarrow\\ G\\in\\Gamma_{n,k}.\n$$",
+      "id": "equality-characterization",
+      "lean_fragment": "    (∑ i : Fin k, (s i + t i)) = n → ∀ h : List Bool, Gamma n k h →\n    energy (seidel (chainGraph h)) ≤ energy (seidel (chainGraph (binaryString s t))) ∧\n    (energy (seidel (chainGraph (binaryString s t))) = energy (seidel (chainGraph h)) ↔\n      Gamma n k (binaryString s t))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ae09665ea362ce790b61bc9c63a02ef8099ceca",
+  "reading": {
+    "en": {
+      "contribution": "The target compares every admissible connected chain graph with every comparison graph and characterizes all cases of equality.",
+      "credit": "Santanu Mandal, Ranjit Mehatari, and Kinkar Chandra Das posed Conjecture 4.14 and proved the two-pair case in Theorem 4.13. Trureturing records the full proof in Theorem 1.10 of the fixed Blueprint.",
+      "motivation": "Fixing the order and the run-pair count isolates how the lengths of alternating runs affect the Seidel spectrum and energy.",
+      "statement": "Fix positive integers $n,k$ with $2k\\le n$. Let $G$ be the connected chain graph encoded by\n$$\nb=0^{s_1}1^{t_1}\\cdots 0^{s_k}1^{t_k},\n\\qquad s_i,t_i\\ge 1\\ (1\\le i\\le k),\\qquad\n\\sum_{i=1}^k(s_i+t_i)=n.\n$$\nProve that for every $H\\in\\Gamma_{n,k}$,\n$$\n\\operatorname{SE}(G)\\ge \\operatorname{SE}(H)\n\\qquad\\text{and}\\qquad\n\\operatorname{SE}(G)=\\operatorname{SE}(H)\\ \\Longleftrightarrow\\ G\\in\\Gamma_{n,k}.\n$$",
+      "title": "Minimum Seidel energy of chain graphs"
+    },
+    "zh": {
+      "contribution": "形式化命题将任意满足条件的连通链图与图族中的每个图比较，并以双向等价刻画所有取得最小能量的图。",
+      "credit": "Santanu Mandal、Ranjit Mehatari 和 Kinkar Chandra Das 提出猜想 4.14，并在定理 4.13 证明了两对游程的情形。Trureturing 的固定版 Blueprint 定理 1.10 记录了完整猜想的证明。",
+      "motivation": "固定顶点数和零一游程对数，可以考察各游程的长度如何影响链图的 Seidel 谱与能量。",
+      "statement": "固定正整数 $n,k$，满足 $2k\\le n$。设 $G$ 是由下列二进制串表示的连通链图。\n$$\nb=0^{s_1}1^{t_1}\\cdots 0^{s_k}1^{t_k},\n\\qquad s_i,t_i\\ge 1\\ (1\\le i\\le k),\\qquad\n\\sum_{i=1}^k(s_i+t_i)=n.\n$$\n证明对每个 $H\\in\\Gamma_{n,k}$，都有\n$$\n\\operatorname{SE}(G)\\ge \\operatorname{SE}(H)\n\\qquad\\text{且}\\qquad\n\\operatorname{SE}(G)=\\operatorname{SE}(H)\\ \\Longleftrightarrow\\ G\\in\\Gamma_{n,k}.\n$$",
+      "title": "链图的最小 Seidel 能量"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210755-DA3C-MinimumSeidelEnergyOfChainGraphs",
+  "review_scope": {
+    "boundary_cases": "For k = 1 the middle word is empty and all candidates are complete bipartite. At n = 2k every run has length one.",
+    "correspondence": {
+      "conclusion": "For each comparator in Gamma, its energy is a lower bound. Equality is equivalent to Gamma membership of the candidate.",
+      "correspondence": "The local definitions implement the same word positions, binary adjacency, Seidel energy and comparison-word pattern as the paper.",
+      "definitions": "Paper page 2 gives the chain-graph encoding, adjacency, Seidel matrix and energy. Page 21 defines the comparison family.",
+      "hypotheses": "All runs have positive length and their sum is n. The target explicitly states k ≥ 1 and the implied bound n ≥ 2k.",
+      "reviewer": "site-review-9nV6oMGeXKaT-k6MsO2h93w0tgYD0HtrKV4IUh01PQ0",
+      "scope": "The proposition is the full Conjecture 4.14. Theorem 4.13 is its two-pair case. Problems 2.5 and 2.9 are independent spectral questions.",
+      "source_statement": "Conjecture 4.14 on page 25 compares all chain graphs of fixed order and run-pair count against the family defined on page 21."
+    },
+    "dependencies": "Real symmetry identifies characteristic-root energy with spectral energy. Corollary 4.11 gives common energy across the comparison family.",
+    "domains": "Graph order, run-pair count and run lengths are natural numbers. The Seidel matrix and energy use real scalars.",
+    "nonvacuity": "For each admissible n and k, the endpoint choice n−2k+1 and 1 gives a comparator and an admissible graph of order n.",
+    "preparer": "site-publication-6ae09665ea362ce790b61bc9c63a02ef8099ceca",
+    "reviewer": "site-review-9nV6oMGeXKaT-k6MsO2h93w0tgYD0HtrKV4IUh01PQ0",
+    "source_sha256": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4",
+    "target_digest": "31c781dbc1529190eff3fb880b8adbef79b33acaa2a7ebc8485f2fe117d32ddf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santanu Mandal",
+      "Ranjit Mehatari",
+      "Kinkar Chandra Das"
+    ],
+    "locator": "Conjecture 4.14, p. 25. Seidel energy on p. 2 and the comparison family on p. 21.",
+    "path": "README.md",
+    "prior_credit": "Mandal, Mehatari, and Das posed Conjecture 4.14 and proved the case of two zero–one run pairs in Theorem 4.13. Trureturing proves the full conjecture in the cited formalization.",
+    "revision": "6ae09665ea362ce790b61bc9c63a02ef8099ceca",
+    "sha256": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4"
+  },
+  "source_digest": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4",
+  "sources": {
+    "README.md": {
+      "sha256": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let binaryString {k : ℕ} (s t : Fin k → ℕ) : List Bool :=\n    (List.ofFn fun i : Fin k => List.replicate (s i) false ++ List.replicate (t i) true).flatten\n  let chainGraph (b : List Bool) : SimpleGraph (Fin b.length) := {\n    Adj := fun i j =>\n      (i < j ∧ b.get i = false ∧ b.get j = true) ∨\n      (j < i ∧ b.get j = false ∧ b.get i = true)\n    symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n    loopless := ⟨fun i h => h.elim (fun h => (lt_irrefl i) h.1) (fun h => (lt_irrefl i) h.1)⟩\n  }\n  let seidel {n : ℕ} (G : SimpleGraph (Fin n)) : Matrix (Fin n) (Fin n) ℝ := by\n    classical\n    exact Matrix.of (fun _ _ => 1) - 1 - (2 : ℝ) • G.adjMatrix ℝ\n  let energy {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n    (M.charpoly.roots.map (fun x => |x|)).sum\n  let Gamma (n k : ℕ) (b : List Bool) : Prop :=\n    ∃ s₁ tₖ : ℕ, 1 ≤ s₁ ∧ s₁ ≤ n - 2 * k + 1 ∧ 1 ≤ tₖ ∧ tₖ ≤ n - 2 * k + 1 ∧\n      s₁ + tₖ = n - 2 * k + 2 ∧\n      b = List.replicate s₁ false ++ (List.replicate (k - 1) [true, false]).flatten ++\n        List.replicate tₖ true\n  ∀ n k : ℕ, 1 ≤ k → 2 * k ≤ n → ∀ s t : Fin k → ℕ,\n    (∀ i : Fin k, 1 ≤ s i) → (∀ i : Fin k, 1 ≤ t i) →\n    (∑ i : Fin k, (s i + t i)) = n → ∀ h : List Bool, Gamma n k h →\n    energy (seidel (chainGraph h)) ≤ energy (seidel (chainGraph (binaryString s t))) ∧\n    (energy (seidel (chainGraph (binaryString s t))) = energy (seidel (chainGraph h)) ↔\n      Gamma n k (binaryString s t))\n",
+    "state": "preparing",
+    "target_digest": "31c781dbc1529190eff3fb880b8adbef79b33acaa2a7ebc8485f2fe117d32ddf"
+  },
+  "target_id": "proposition"
+}
