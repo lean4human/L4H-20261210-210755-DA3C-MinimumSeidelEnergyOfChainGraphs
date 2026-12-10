@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210755-DA3C-MinimumSeidelEnergyOfChainGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix positive integers $n,k$ with $2k\\le n$. Let $G$ be the connected chain graph encoded by\n$$\nb=0^{s_1}1^{t_1}\\cdots 0^{s_k}1^{t_k},\n\\qquad s_i,t_i\\ge 1\\ (1\\le i\\le k),\\qquad\n\\sum_{i=1}^k(s_i+t_i)=n.\n$$\nProve that for every $H\\in\\Gamma_{n,k}$,\n$$\n\\operatorname{SE}(G)\\ge \\operatorname{SE}(H)\n\\qquad\\text{and}\\qquad\n\\operatorname{SE}(G)=\\operatorname{SE}(H)\\ \\Longleftrightarrow\\ G\\in\\Gamma_{n,k}.\n$$",
+          "title": "Minimum Seidel energy of chain graphs",
+          "value": "Determines the minimizers of Seidel energy among connected chain graphs of fixed order and fixed number of zero–one run pairs. The minimizing graphs are exactly those whose runs between the first and the last are all singletons."
+        },
+        "zh": {
+          "statement": "固定正整数 $n,k$，满足 $2k\\le n$。设 $G$ 是由下列二进制串表示的连通链图。\n$$\nb=0^{s_1}1^{t_1}\\cdots 0^{s_k}1^{t_k},\n\\qquad s_i,t_i\\ge 1\\ (1\\le i\\le k),\\qquad\n\\sum_{i=1}^k(s_i+t_i)=n.\n$$\n证明对每个 $H\\in\\Gamma_{n,k}$，都有\n$$\n\\operatorname{SE}(G)\\ge \\operatorname{SE}(H)\n\\qquad\\text{且}\\qquad\n\\operatorname{SE}(G)=\\operatorname{SE}(H)\\ \\Longleftrightarrow\\ G\\in\\Gamma_{n,k}.\n$$",
+          "title": "链图的最小 Seidel 能量",
+          "value": "在顶点数与零一游程对数固定的连通链图中刻画 Seidel 能量的所有极小图。极小图恰好是首尾之间所有游程的长度都为一的图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santanu Mandal",
+          "Ranjit Mehatari",
+          "Kinkar Chandra Das"
+        ],
+        "locator": "Conjecture 4.14, p. 25. Seidel energy on p. 2 and the comparison family on p. 21.",
+        "path": "README.md",
+        "prior_credit": "Mandal, Mehatari, and Das posed Conjecture 4.14 and proved the case of two zero–one run pairs in Theorem 4.13. Trureturing proves the full conjecture in the cited formalization.",
+        "revision": "6ae09665ea362ce790b61bc9c63a02ef8099ceca",
+        "sha256": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4"
+      },
+      "state": "preparing",
+      "target_digest": "31c781dbc1529190eff3fb880b8adbef79b33acaa2a7ebc8485f2fe117d32ddf"
+    }
+  }
 }
