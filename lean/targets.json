@@ -24,6 +24,30 @@
           "value": "在顶点数与零一游程对数固定的连通链图中刻画 Seidel 能量的所有极小图。极小图恰好是首尾之间所有游程的长度都为一的图。"
         }
       },
+      "review": {
+        "boundary_cases": "For k = 1 the middle word is empty and all candidates are complete bipartite. At n = 2k every run has length one.",
+        "correspondence": {
+          "conclusion": "For each comparator in Gamma, its energy is a lower bound. Equality is equivalent to Gamma membership of the candidate.",
+          "correspondence": "The local definitions implement the same word positions, binary adjacency, Seidel energy and comparison-word pattern as the paper.",
+          "definitions": "Paper page 2 gives the chain-graph encoding, adjacency, Seidel matrix and energy. Page 21 defines the comparison family.",
+          "hypotheses": "All runs have positive length and their sum is n. The target explicitly states k ≥ 1 and the implied bound n ≥ 2k.",
+          "reviewer": "site-review-9nV6oMGeXKaT-k6MsO2h93w0tgYD0HtrKV4IUh01PQ0",
+          "scope": "The proposition is the full Conjecture 4.14. Theorem 4.13 is its two-pair case. Problems 2.5 and 2.9 are independent spectral questions.",
+          "source_statement": "Conjecture 4.14 on page 25 compares all chain graphs of fixed order and run-pair count against the family defined on page 21."
+        },
+        "dependencies": "Real symmetry identifies characteristic-root energy with spectral energy. Corollary 4.11 gives common energy across the comparison family.",
+        "domains": "Graph order, run-pair count and run lengths are natural numbers. The Seidel matrix and energy use real scalars.",
+        "evidence": {
+          "audit_sha256": "5900f1e744b0c9b56c7f193699420eb93d03ed9c53caed4233dc067117198bcb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61bfb6712a436211b6662db01a23300c673bf08be51819fbea31abc028032520"
+        },
+        "nonvacuity": "For each admissible n and k, the endpoint choice n−2k+1 and 1 gives a comparator and an admissible graph of order n.",
+        "preparer": "site-publication-6ae09665ea362ce790b61bc9c63a02ef8099ceca",
+        "reviewer": "site-review-9nV6oMGeXKaT-k6MsO2h93w0tgYD0HtrKV4IUh01PQ0",
+        "source_sha256": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4",
+        "target_digest": "31c781dbc1529190eff3fb880b8adbef79b33acaa2a7ebc8485f2fe117d32ddf"
+      },
       "source": {
         "authors": [
           "Santanu Mandal",
@@ -36,7 +60,7 @@
         "revision": "6ae09665ea362ce790b61bc9c63a02ef8099ceca",
         "sha256": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31c781dbc1529190eff3fb880b8adbef79b33acaa2a7ebc8485f2fe117d32ddf"
     }
   }
