@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2k every run is a singleton. At k = 1 every positive two-part split of n is permitted.",
+      "clause": "graph-order-and-runs",
+      "conclusion": "The lower bound and equality statement range over all positive run vectors with the specified order and number of pairs.",
+      "definitions": "Every index gives a zero-run length followed by a one-run length. Fin k has the k indices of the paper with an offset of one.",
+      "dependencies": "The finite sum and the binary word have the same index set. Positivity makes every one of the 2k blocks nonempty.",
+      "hypotheses": "Every run is positive and their sum is n, which implies the explicitly stated n ≥ 2k. The first run pair gives k ≥ 1.",
+      "nonvacuity": "For admissible n and k, choose every run length to be one except the first zero run, of length n−2k+1.",
+      "quantifiers": "Every natural order n and run-pair count k is quantified, and both run-length vectors range independently over Fin k.",
+      "scope_and_credit": "Paper page 2 fixes the connected word convention and the named conjecture on page 25 covers the full family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single run pair gives a complete bipartite graph. At order two this is the one-edge graph.",
+      "clause": "chain-graph-decoding",
+      "conclusion": "Lean includes both orientations of the rule in an undirected graph and strict indices prevent self-loops.",
+      "definitions": "The concatenated zero and one blocks form the word. For i < j the edge condition requires bit zero at i and bit one at j.",
+      "dependencies": "List.replicate and List.ofFn build the alternating blocks. The two strict-order disjuncts give symmetry and looplessness.",
+      "hypotheses": "Positive runs give an initial zero and a final one for every candidate. The same holds for comparison words.",
+      "nonvacuity": "The final one joins every zero and the initial zero joins every one. Their mutual edge connects all the vertices.",
+      "quantifiers": "The graph has one vertex per word position. The binary adjacency rule applies to all pairs of positions.",
+      "scope_and_credit": "This is the ordinary binary representation of the connected chain graphs specified on paper page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues remain repeated in the root multiset, and every zero eigenvalue contributes zero.",
+      "clause": "seidel-matrix-and-energy",
+      "conclusion": "Energy is the sum of absolute values of the real Seidel eigenvalues, with their algebraic multiplicities.",
+      "definitions": "Matrix.of gives the all-ones matrix, matrix one is the identity, and the real adjacency matrix is scaled by two.",
+      "dependencies": "The real symmetric spectral theorem identifies the characteristic roots with eigenvalues counted with multiplicity.",
+      "hypotheses": "The graph is simple and undirected. The resulting real symmetric matrix has a characteristic polynomial that splits over the reals.",
+      "nonvacuity": "The finite graph from any admissible word has a real finite matrix and a defined energy.",
+      "quantifiers": "The matrix ranges over all word positions and energy sums over the full multiset of characteristic roots.",
+      "scope_and_credit": "Paper page 2 defines the Seidel matrix and energy. Trureturing uses the same matrix and characteristic-root energy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the middle sequence is empty. For n = 2k the endpoints are both one.",
+      "clause": "comparison-family",
+      "conclusion": "The word has n positions and k pairs. Gamma gives both the comparator membership and the membership tested for equality.",
+      "definitions": "The middle word is k−1 copies of [true, false]. Each endpoint is positive and bounded by n−2k+1, and their sum is n−2k+2.",
+      "dependencies": "List equality represents family membership using the paper encoding. Corollary 4.11 gives the common energy of its members.",
+      "hypotheses": "The surrounding target ensures k ≥ 1 and n ≥ 2k, so natural subtraction gives the displayed differences.",
+      "nonvacuity": "Choose endpoint lengths n−2k+1 and 1 to obtain a member of Gamma for every admissible n and k.",
+      "quantifiers": "For each fixed n and k the family definition existentially quantifies the initial zero-run and final one-run lengths.",
+      "scope_and_credit": "The comparison family on paper page 21 is the one used in Conjecture 4.14 on page 25.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2k only the all-singleton run word occurs. For k = 1 all admissible graphs are members of Gamma.",
+      "clause": "energy-lower-bound",
+      "conclusion": "The first conjunct expresses SE(G) ≥ SE(H) in the equivalent order SE(H) ≤ SE(G).",
+      "definitions": "The first Lean operand is the energy of the comparator. The second operand is the energy of the candidate.",
+      "dependencies": "Corollary 4.11 on page 22 gives the same Seidel energy for each comparator, so the choice of H leaves the bound unchanged.",
+      "hypotheses": "The comparator satisfies Gamma with the same n and k. The candidate has positive runs and total order n.",
+      "nonvacuity": "The endpoint choice n−2k+1 and 1 ensures that the bound has a comparator at every admissible n and k.",
+      "quantifiers": "The universal quantifier over comparator words scopes over both conjuncts and includes every H in the same Gamma family.",
+      "scope_and_credit": "The inequality is an obligation of the original Conjecture 4.14. The original Theorem 4.13 handles two run pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = 1 or n = 2k every candidate is in Gamma. In general the interior runs must all be singletons for equality.",
+      "clause": "equality-characterization",
+      "conclusion": "Equal energy implies Gamma membership and membership implies equal energy. Together with the lower bound this identifies every minimizer.",
+      "definitions": "The equality compares two real energies, and the right side tests Gamma on the candidate’s own word.",
+      "dependencies": "Corollary 4.11 supplies common comparator energy. The fixed upstream claim contains the same equality and biconditional.",
+      "hypotheses": "The Gamma hypothesis on H remains in scope, and both membership predicates use the same n and k.",
+      "nonvacuity": "A comparator gives an admissible candidate attaining the common comparison energy for each admissible n and k.",
+      "quantifiers": "The equality biconditional holds for every admissible candidate and every comparator word in its Gamma family.",
+      "scope_and_credit": "Conjecture 4.14 explicitly gives both directions. Theorem 4.13 handles two pairs and the fixed Trureturing result handles every admissible k.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61bfb6712a436211b6662db01a23300c673bf08be51819fbea31abc028032520",
+  "repository": "lean4human/L4H-20261210-210755-DA3C-MinimumSeidelEnergyOfChainGraphs",
+  "reviewer_operation": "site-review-9nV6oMGeXKaT-k6MsO2h93w0tgYD0HtrKV4IUh01PQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean contain the positive run lengths, total order, binary adjacency, Seidel matrix and energy, and the comparison-family definition. Lean quantifies every comparator in the family. The conclusion preserves the lower bound and both implications of the equality characterization. Corollary 4.11 explains why the comparator may be any family member. The saved references credit the original conjecture and subsequent complete proof separately.",
+  "source_digest": "82f742dea4bcf5a0f305a63aaad9c9f41e684cecfad603f974b77c4efa2c90a4",
+  "target_id": "proposition"
+}
